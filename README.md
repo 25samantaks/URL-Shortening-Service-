@@ -21,7 +21,7 @@ A simple REST API that shortens long URLs, redirects short links to the original
 2. Download the project: click the green **Code** button, then **Download ZIP**, and extract it.
    Or use Git:
    ```
-   git clone https://github.com/25samantaks/URL-Shortening-Service-.git
+   https://github.com/25samantaks/URL-Shortening-Service-.git
    ```
 3. Open the project folder in a terminal.
 4. Install the packages:
