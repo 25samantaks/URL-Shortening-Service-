@@ -69,7 +69,7 @@ A simple REST API that shortens long URLs, redirects short links to the original
 ```
 ├── server.js        the API and the redirect
 ├── package.json     the project's packages
-└── public           the web page (HTML, CSS, JavaScript)
+└── public           the web page (HTML, CSS)
 ```
 
 ## Notes
