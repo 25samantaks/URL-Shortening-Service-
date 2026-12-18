@@ -16,19 +16,23 @@ A simple REST API that shortens long URLs, redirects short links to the original
 - HTML, CSS and JavaScript (web page)
 
 ## How to Run
-1. Install Node.js and MongoDB Community Server, and make sure MongoDB is running.
-2. Open this folder in a terminal.
-3. Install the packages:
+
+1. Install [Node.js](https://nodejs.org) and [MongoDB Community Server](https://www.mongodb.com/try/download/community). Make sure MongoDB is running.
+2. Download the project: click the green **Code** button, then **Download ZIP**, and extract it.
+   Or use Git:
+   ```
+   git clone https://github.com/25samantaks/URL-Shortening-Service-.git
+   ```
+3. Open the project folder in a terminal.
+4. Install the packages:
    ```
    npm install
    ```
-4. Start the server:
+5. Start the server:
    ```
    npm start
    ```
-5. Open http://localhost:3000 in your browser.
-
-On Windows PowerShell, use `npm.cmd` instead of `npm` if you see a "running scripts is disabled" error.
+6. Open http://localhost:3000 in your browser.
 
 ## API Endpoints
 | Action | Request | Success | Errors |
