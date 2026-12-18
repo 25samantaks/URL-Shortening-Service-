@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Shortener</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card">
+    <h2>Mini URL Shortener</h2>
+
+    <input id="url" placeholder="Long link (https://...)">
+    <input id="code" placeholder="Short code">
+
+    <button onclick="go('POST','/shorten')">Shorten</button>
+    <button onclick="go('GET','/shorten/'+code.value+'/stats')">Statistics</button>
+    <button onclick="go('PUT','/shorten/'+code.value)">Update</button>
+    <button class="danger" onclick="go('DELETE','/shorten/'+code.value)">Delete</button>
+
+    <p>Open: <a id="link" target="_blank"></a></p>
+    <pre id="out"></pre>
+  </div>
+
+  <script>
+    async function go(method, path) {
+      const o = { method, headers: { 'Content-Type': 'application/json' } };
+      if (method == 'POST' || method == 'PUT') o.body = JSON.stringify({ url: url.value });
+      const r = await fetch(path, o);
+      const d = r.status == 204 ? 'Deleted' : await r.json();
+      out.textContent = r.status + '\n' + JSON.stringify(d, null, 2);
+      if (d.shortCode) { code.value = d.shortCode; link.href = link.textContent = '/' + d.shortCode; }
+    }
+  </script>
+</body>
+</html>
